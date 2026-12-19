@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cloud Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #e5e7eb;
+            display: flex;
+            justify-content: center;
+            padding-top: 60px;
+        }
+
+        .calculator {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 4px 15px #999;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 8px;
+        }
+
+        button {
+            padding: 12px;
+            margin: 5px;
+            width: 55px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #result {
+            font-size: 20px;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+    <h2>Cloud Calculator</h2>
+
+    <input type="number" id="num1"
+           placeholder="Enter first number">
+
+    <input type="number" id="num2"
+           placeholder="Enter second number">
+
+    <div>
+        <button onclick="calculate('+')">+</button>
+        <button onclick="calculate('-')">-</button>
+        <button onclick="calculate('*')">×</button>
+        <button onclick="calculate('/')">÷</button>
+    </div>
+
+    <h3>Result:</h3>
+    <p id="result">0</p>
+
+    <button onclick="clearFields()">Clear</button>
+
+</div>
+
+<script>
+function calculate(operator) {
+
+    const a = document.getElementById("num1").value;
+    const b = document.getElementById("num2").value;
+
+    if (a === "" || b === "") {
+        document.getElementById("result").innerText =
+            "Enter both numbers";
+        return;
+    }
+
+    const num1 = Number(a);
+    const num2 = Number(b);
+
+    let result;
+
+    switch(operator) {
+
+        case '+':
+            result = num1 + num2;
+            break;
+
+        case '-':
+            result = num1 - num2;
+            break;
+
+        case '*':
+            result = num1 * num2;
+            break;
+
+        case '/':
+            if (num2 === 0) {
+                result = "Cannot divide by zero";
+            } else {
+                result = num1 / num2;
+            }
+            break;
+    }
+
+    document.getElementById("result").innerText =
+        result;
+}
+
+function clearFields() {
+    document.getElementById("num1").value = "";
+    document.getElementById("num2").value = "";
+    document.getElementById("result").innerText = "0";
+}
+</script>
+
+</body>
